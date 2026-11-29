@@ -2,10 +2,13 @@
 local function diagnostic_preview(ctx)
   local diag = ctx.item.item
   local header = vim.fn.fnamemodify(ctx.item.file or '', ':~:.') .. ':' .. ctx.item.pos[1]
-  local meta = table.concat(vim.tbl_filter(function(s) return s ~= '' end, {
-    diag.source or '',
-    diag.code and ('(' .. diag.code .. ')') or '',
-  }), ' ')
+  local meta = table.concat(
+    vim.tbl_filter(function(s) return s ~= '' end, {
+      diag.source or '',
+      diag.code and ('(' .. diag.code .. ')') or '',
+    }),
+    ' '
+  )
   local text = '**' .. header .. '**' .. (meta ~= '' and ('  `' .. meta .. '`') or '') .. '\n\n' .. diag.message
   ctx.preview:reset()
   ctx.preview:set_title(vim.diagnostic.severity[diag.severity] or 'Diagnostic')
@@ -94,18 +97,7 @@ return {
       win = { backdrop = { transparent = false, blend = 50 } },
     },
     notifier = { timeout = 5000, style = 'fancy' },
-    terminal = {
-      win = {
-        position = 'float',
-        height = 0.8,
-        width = 0.8,
-        border = 'rounded',
-        title = ' \u{f489} Terminal ',
-        title_pos = 'center',
-        backdrop = { blend = 40 },
-        wo = { winblend = 5 },
-      },
-    },
+    terminal = {},
     picker = {
       formatters = { file = { filename_first = true } },
       win = {
