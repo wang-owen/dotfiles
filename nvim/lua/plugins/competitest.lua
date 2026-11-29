@@ -48,7 +48,16 @@ return {
     },
     run_command = {
       -- MallocNanoZone=0 stops macOS malloc warning on every sanitizer run
-      cpp = { exec = 'env', args = { 'MallocNanoZone=0', './$(FNOEXT)' } },
+      -- handle_abort and print_stacktrace give STL assertions and UB a stack trace into the source
+      cpp = {
+        exec = 'env',
+        args = {
+          'MallocNanoZone=0',
+          'ASAN_OPTIONS=handle_abort=1:dump_registers=0',
+          'UBSAN_OPTIONS=print_stacktrace=1',
+          './$(FNOEXT)',
+        },
+      },
     },
     testcases_directory = 'tests',
     view_output_diff = true,
