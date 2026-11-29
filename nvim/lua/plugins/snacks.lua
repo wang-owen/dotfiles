@@ -1,18 +1,12 @@
 -- Show the full (wrapped) diagnostic message instead of the file
 local function diagnostic_preview(ctx)
   local diag = ctx.item.item
-  local header = vim.fn.fnamemodify(ctx.item.file or '', ':~:.') .. ':' .. ctx.item.pos[1]
-  local meta = table.concat(
-    vim.tbl_filter(function(s) return s ~= '' end, {
-      diag.source or '',
-      diag.code and ('(' .. diag.code .. ')') or '',
-    }),
-    ' '
-  )
+  local header = vim.fn.fnamemodify(ctx.item.file, ':~:.') .. ':' .. ctx.item.pos[1]
+  local meta = vim.trim((diag.source or '') .. (diag.code and (' (' .. diag.code .. ')') or ''))
   local text = '**' .. header .. '**' .. (meta ~= '' and ('  `' .. meta .. '`') or '') .. '\n\n' .. diag.message
   ctx.preview:reset()
-  ctx.preview:set_title(vim.diagnostic.severity[diag.severity] or 'Diagnostic')
-  ctx.preview:set_lines(vim.split(text, '\n'))
+  ctx.preview:set_title(vim.diagnostic.severity[diag.severity])
+  ctx.preview:set_lines { text }
   ctx.preview:highlight { ft = 'markdown' }
   ctx.preview:wo { wrap = true, linebreak = true, breakindent = true }
 end
@@ -23,7 +17,7 @@ return {
   lazy = false,
   keys = {
     -- Terminals & Notifier
-    { '<leader>t', function() Snacks.terminal() end, mode = 'n', desc = 'Toggle Terminal' },
+    { '<leader>t', function() Snacks.terminal() end, desc = 'Toggle Terminal' },
     { '<leader>e', function() Snacks.explorer() end, desc = 'File Explorer' },
     { '<leader>n', function() Snacks.notifier.show_history() end, desc = 'Notification history' },
 
@@ -92,24 +86,14 @@ return {
     },
     indent = { animate = { enabled = false } },
     scroll = {},
-    zen = {
-      toggles = { dim = false },
-      win = { backdrop = { transparent = false, blend = 50 } },
-    },
+    zen = { toggles = { dim = false }, win = { backdrop = { transparent = false, blend = 50 } } },
     notifier = { timeout = 5000, style = 'fancy' },
-    terminal = {},
     picker = {
       formatters = { file = { filename_first = true } },
-      win = {
-        input = {
-          keys = {
-            ['<C-x>'] = { 'edit_split', mode = { 'i', 'n' } },
-          },
-        },
-      },
+      win = { input = { keys = { ['<C-x>'] = { 'edit_split', mode = { 'i', 'n' } } } } },
       sources = {
-        explorer = { hidden = true, ignored = false },
-        files = { hidden = true, ignored = false },
+        explorer = { hidden = true },
+        files = { hidden = true },
         diagnostics = { preview = diagnostic_preview },
         diagnostics_buffer = { preview = diagnostic_preview },
       },
