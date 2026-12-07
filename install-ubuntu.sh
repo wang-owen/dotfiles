@@ -38,7 +38,11 @@ APT_PACKAGES=(
   # mason.nvim
   nodejs
   npm
+  # python toolchain
+  python3-pip
   python3-venv
+  pipx
+  python3-virtualenv
 )
 
 DESKTOP_PACKAGES=(
@@ -239,6 +243,14 @@ elif ! command -v ghostty &>/dev/null; then
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/mkasberg/ghostty-ubuntu/HEAD/install.sh)"
 else
   echo "ghostty already installed"
+fi
+
+# uv: fast python package/project manager, not in the Ubuntu repos
+if ! command -v uv &>/dev/null && [[ ! -x "$HOME/.local/bin/uv" ]]; then
+  echo "Installing uv..."
+  curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh
+else
+  echo "uv already installed"
 fi
 
 if ! command -v claude &>/dev/null && [[ ! -x "$HOME/.local/bin/claude" ]]; then
