@@ -79,6 +79,7 @@ done
 if [[ "$(uname)" == "Darwin" ]]; then
   link "aerospace"          "$HOME/.config/aerospace"
   link "clangd/config.yaml" "$HOME/Library/Preferences/clangd/config.yaml"
+  link "cp/bits/stdc++.h"   "/usr/local/include/bits/stdc++.h"
 elif $HEADLESS; then
   link "clangd/config.yaml" "$HOME/.config/clangd/config.yaml"
 else
