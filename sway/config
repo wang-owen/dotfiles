@@ -265,6 +265,10 @@ exec swayidle -w \
     before-sleep '$lock' \
     lock '$lock'
 
+# Blank the built-in panel with the lid shut (away mode stops logind suspending)
+bindswitch --reload --locked lid:on output eDP-1 power off
+bindswitch --reload --locked lid:off output eDP-1 power on
+
 include /etc/sway/config.d/*
 
 # Portals outlive logout with the old session's env, so GTK apps and waybar
